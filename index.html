@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6572 100%);
+            color: #e0e0e0;
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .message-container {
+            max-width: 700px;
+            width: 100%;
+            background-color: rgba(40, 44, 52, 0.85);
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 100, 100, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Эффект дождя на фоне */
+        .message-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.02) 50%),
+                linear-gradient(rgba(255,255,255,0.02) 50%, transparent 50%);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .message-text {
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .message-text p {
+            margin-bottom: 25px;
+            text-align: justify;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid rgba(155, 89, 182, 0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+        
+        .message-text p:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+        
+        .message-text p:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+        
+        .message-text p:nth-child(3) {
+            animation-delay: 1.4s;
+        }
+        
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+        }
+        
+        /* Капли дождя */
+        .raindrop {
+            position: absolute;
+            background: rgba(174, 214, 241, 0.1);
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes raindropFall {
+            0% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(400px);
+                opacity: 0;
+            }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .message-container {
+                padding: 30px;
+            }
+            
+            .message-text {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .message-container {
+                padding: 20px;
+            }
+            
+            .message-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="message-container">
+        <div class="message-text">
+            <p>Адиле, честно я зашифровал это сайт не просто так. Я понимаю что ты скорее всего на меня обижена но я ещё давно подозревал что в конце концов наша дружба с тобой развалится.</p>
+            
+            <p>Я хотел тебе написать то злощясное сообщение ещё как полтора года назад , ну на момент написания сайта конечно же.</p>
+            
+            <p>Ты можешь считать меня <span class="highlight">мудаком</span> но я считаю правильно что наша дружба развалилась ведь мы не понимали друг друга и мы совершено разные в нас нету нечего схожего.</p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Создаем эффект дождя
+            const container = document.querySelector('.message-container');
+            const raindropCount = 30;
+            
+            for (let i = 0; i < raindropCount; i++) {
+                const raindrop = document.createElement('div');
+                raindrop.classList.add('raindrop');
+                
+                // Случайный размер капли
+                const size = Math.random() * 5 + 2;
+                raindrop.style.width = `${size}px`;
+                raindrop.style.height = `${size * 2}px`;
+                
+                // Случайная позиция
+                const left = Math.random() * 100;
+                raindrop.style.left = `${left}%`;
+                
+                // Случайная задержка анимации
+                const delay = Math.random() * 5;
+                raindrop.style.animation = `raindropFall ${Math.random() * 3 + 2}s linear ${delay}s infinite`;
+                
+                container.appendChild(raindrop);
+            }
+        });
+    </script>
+</body>
+</html>
